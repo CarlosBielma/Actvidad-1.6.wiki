@@ -1,4 +1,4 @@
-# #Se explicará el Código usado con Thread Level Parallelism (TLP).
+# Se explicará el Código usado con Thread Level Parallelism (TLP).
 
 Se incluyen las librerías a usarse y la constante Pi
 ```
