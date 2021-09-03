@@ -1,4 +1,4 @@
-# A continuación se explican los dos códigos desarrollados para esta actividad, ambos utilizan el método Runge-Kutta 4 orden
+A continuación se explican los dos códigos desarrollados para esta actividad, ambos utilizan el método Runge-Kutta 4 orden
 # Se explicará el código desarrollado en secuencial.
 Se incluyen las librerías a usarse y la constante Pi
 ```
