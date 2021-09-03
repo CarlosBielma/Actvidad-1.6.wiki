@@ -1,50 +1,168 @@
-Se inlcuyen las librerías a usarse
+#Se explicará el Código usado con Thread Level Parallelism (TLP).
+
+Se incluyen las librerías a usarse y la constante Pi
 ```
 #include <stdio.h>
+#include <math.h>
 #include "omp.h"
-````
-Se crean las variables globales
+#define M_PI 3.14159265358979323846
 ```
-static long num_pasos=100000000; //en esta variable se definen los 1x10^8 puntos
-double paso;
-#define NUM_THREADS 170 //Aquí es donde definimos los hilos a usar
-````
-Se crea el arreglo que van a usar los hilos para almacenar el resultado, se crean los hilos y se inicia el reloj de ejecución.
+Se crean los punteros para manipular los archivos que contendrán los resultados
+```
+   FILE *fptr5;
+   FILE *fptr6;
+   FILE *fptr7;
+   FILE *fptr8;
+```
+Se definen los threads que se van a usar, así como las funciones para calcular las integrales
+```
+#define NUM_THREADS 4
+
+void funcE();
+void funcF();
+void funcG();
+void funcH();
+```
+Se crea la paralelización de threads con la función pragma sections y a cada sección se le encomienda una función que resuelve una de las cuatro integrales.
 ```
 void main()
 {
-    int i, nthreads; double pi, sum[NUM_THREADS],t1,t2,tiempo;
-    paso=2.0/num_pasos; // son 2 ya que es el límite superior de la integral definida
     omp_set_num_threads(NUM_THREADS);
     const double startTime = omp_get_wtime();
-```
-Se crea la función que va a ejecutarse en paralelo para la integral definida
-```
-#pragma omp parallel
-{
-  int i, id, nthrds; double x;
-  id = omp_get_thread_num();
-  nthrds = omp_get_num_threads();
-  if(id==0){
-      nthreads=nthrds;
-  }
-  for(i=50000000, sum[id]=0.0; i<num_pasos; i=i+nthrds){ //Inicializamos i en 0.5x10^8 para que la integral definida vaya de 1 a 2.
-      x=(i+0.5)*paso;
-      sum[id]+=1/x;  //definimos a la función a integrar
-  }
-}
-```
-Se suman los resultados de cada hilo y multiplican por el paso
-```
-for(i=0, pi=0.0; i<nthreads;i++){ 
-    pi+=sum[i]*paso;
-}
-````
-Finalmente se detiene el reloj de ejecución se hace la diferencia para obtener el tiempo total de ejecución, y se imprimen tanto este, como el resultado de la integral definida
-```
+
+    #pragma omp parallel
+    {
+        #pragma omp sections
+        {
+            #pragma omp section
+            (void)funcE();
+            #pragma omp section
+            (void)funcF();
+            #pragma omp section
+            (void)funcG();
+            #pragma omp section
+            (void)funcH();
+        }
+    }
     const double endTime = omp_get_wtime();
-    tiempo=t2-t1;
-    printf("resultado = (%lf\n",pi);
-    printf("tomo (%lf) segundos\n",(endTime - startTime)); //Se imprime el tiempo de ejecución
+    printf("tomo (%lf) segundos\n",(endTime - startTime));
+
+}
+```
+Esta función se encarga del cálculo de la integral 1 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+```
+
+void funcE(){
+    long N = 50000;
+    fptr5=fopen("RungeInt1.txt","w");
+    //printf("Numero de pasos:%d Atendido por thread:%d\n", N,omp_get_thread_num());
+    fprintf(fptr5, "Datos que encuentra el metodo de Euler(variable ind.\t variable dep.\t numero de thread)\n");
+    double h,t,w;
+    double k1= 0.0, k2= 0.0, k3=0.0, k4=0.0;
+    double w0=M_PI/4, t0=0,a=0.0,b=M_PI;
+    double ab=0.0;
+    int i;
+    w=w0;
+    fprintf(fptr5, "%f\t %f\n", a, w);
+    for(i=0;i<N;i++){
+        h=(b-a)/N;
+        t=a+(h*i);
+        ab=t*t;
+        k1=h*(t*exp(3*t)-(2*w));
+        k2=h*(((t+(0.5*h))*exp(3*((t+(0.5*h))))-(2*(w+(0.5*k1)))));  
+        k3=h*(((t+(0.5*h))*exp(3*((t+(0.5*h))))-(2*(w+(0.5*k2)))));  
+        k4=h*(((t+h)*exp(3*((t+h)))-(2*(w+k3))));
+        w=w+((0.1666666667)*(k1+(2*k2)+(2*k3)+k4));
+        fprintf(fptr5, "%f\t %f \t numero de thread:%d\n", t+h, w,omp_get_thread_num());
+        }
+
+   fclose(fptr5);
+}
+```
+Esta función se encarga del cálculo de la integral 2 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+```
+void funcF(){
+    long N = 50000;
+    fptr6=fopen("RungeInt2.txt","w");
+    //printf("Numero de pasos:%d Atendido por thread:%d\n", N,omp_get_thread_num());
+    fprintf(fptr6, "Datos que encuentra el metodo de Euler(variable ind.\t variable dep.\t numero de thread)\n");
+    double h,t,w;
+    double k1= 0.0, k2= 0.0, k3=0.0, k4=0.0;
+    double w0=M_PI/4, t0=0,a=0.0,b=M_PI;
+    double ab=0.0;
+    int i;
+    w=w0;
+    fprintf(fptr6, "%f\t %f\n", a, w);
+    for(i=0;i<N;i++){
+        h=(b-a)/N;
+        t=a+(h*i);
+        ab=t*t;
+        k1=h*(pow((t-w),2)+1.0);
+        k2=h*(pow(((t+(0.5*h))-(w+(0.5*k1))),2)+1.0); 
+        k3=h*(pow(((t+(0.5*h))-(w+(0.5*k2))),2)+1.0); 
+        k4=h*(pow(((t+h)-(w+k3)),2)+1.0);
+        w=w+((0.1666666667)*(k1+(2*k2)+(2*k3)+k4));
+        fprintf(fptr6, "%f\t %f \t numero de thread:%d\n", t+h, w,omp_get_thread_num());
+        }
+
+   fclose(fptr6);
+}
+```
+Esta función se encarga del cálculo de la integral 3 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+```
+void funcG(){
+    long N = 50000;
+    fptr7=fopen("RungeInt3.txt","w");
+    //printf("Numero de pasos:%d Atendido por thread:%d\n", N,omp_get_thread_num());
+    fprintf(fptr7, "Datos que encuentra el metodo de Euler(variable ind.\t variable dep.\t numero de thread)\n");
+    double h,t,w;
+    double k1= 0.0, k2= 0.0, k3=0.0, k4=0.0;
+    double w0=M_PI/4, t0=0,a=0.0,b=M_PI;
+    double ab=0.0;
+    int i;
+    w=w0;
+    fprintf(fptr7, "%f\t %f\n", a, w);
+    for(i=0;i<N;i++){
+        h=(b-a)/N;
+        t=a+(h*i);
+        ab=t*t;
+        k1=h*(1.0 + (w/t));
+        k2=h*(1.0 + ((w+(0.5*k1))/(t+(0.5*h)))); 
+        k3=h*(1.0 + ((w+(0.5*k2))/(t+(0.5*h))));
+        k4=h*h*(1.0 + ((w+k3)/(t+h)));
+        w=w+((0.1666666667)*(k1+(2*k2)+(2*k3)+k4));
+        fprintf(fptr7, "%f\t %f \t numero de thread:%d\n", t+h, w,omp_get_thread_num());
+        }
+
+   fclose(fptr7);
+}
+```
+Esta función se encarga del cálculo de la integral 4 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+```
+void funcH(){
+    long N = 50000;
+    fptr8=fopen("RungeInt4.txt","w");
+    //printf("Numero de pasos:%d Atendido por thread:%d\n", N,omp_get_thread_num());
+    fprintf(fptr8, "Datos que encuentra el metodo de Euler(variable ind.\t variable dep.\t numero de thread)\n");
+    double h,t,w;
+    double k1= 0.0, k2= 0.0, k3=0.0, k4=0.0;
+    double w0=M_PI/4, t0=0,a=0.0,b=M_PI;
+    double ab=0.0;
+    int i;
+    w=w0;
+    fprintf(fptr8, "%f\t %f\n", a, w);
+    for(i=0;i<N;i++){
+        h=(b-a)/N;
+        t=a+(h*i);
+        ab=t*t;
+        k1=h*(cos(2*t*w)+sin(3*t*w));
+        k2=h*(cos(2*(t+(0.5*h))*(w+(0.5*k1)))+sin(3*(t+(0.5*h))*(w+(0.5*k1)))); 
+        k3=h*(cos(2*(t+(0.5*h))*(w+(0.5*k2)))+sin(3*(t+(0.5*h))*(w+(0.5*k2))));
+        k4=h*(cos(2*(t+h)*(w+k3))+sin(3*(t+h)*(w+k3))); 
+        w=w+((0.1666666667)*(k1+(2*k2)+(2*k3)+k4));
+        fprintf(fptr8, "%f\t %f \t numero de thread:%d\n", t+h, w,omp_get_thread_num());
+        }
+
+   fclose(fptr8);
 }
 ```
