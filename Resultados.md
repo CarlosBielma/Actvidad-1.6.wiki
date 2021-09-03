@@ -1,4 +1,4 @@
-En la siguientes capturas se aprecian parte de los resultados obtenidos ejecutando los programas para cada una de las cuatro ecuaciones diferenciales que se solicitaban.
+En la siguientes capturas se aprecia parte de los resultados obtenidos ejecutando los programas para cada una de las cuatro ecuaciones diferenciales que se solicitaban.
 # Primera ecuación diferencial a resolver
 ![int1](https://user-images.githubusercontent.com/48254222/132058475-48e1e815-ec54-4be0-a1f3-280f492adfac.PNG)
 
