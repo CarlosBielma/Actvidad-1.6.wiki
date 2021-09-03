@@ -2,12 +2,12 @@ En la siguiente captura se aprecian los resultados obtenidos ejecutando los prog
 #Se ecplicará el Código usado con Thread Level Parallelism (TLP).
 
 Se inlcuyen las librerías a usarse y la constante Pi
-´´´
+'''
 #include <stdio.h>
 #include <math.h>
 #include "omp.h"
 #define M_PI 3.14159265358979323846
-´´´
+'''
 
    FILE *fptr5;
    FILE *fptr6;
