@@ -14,14 +14,14 @@ Se crean los punteros para manipular los archivos que contendrán los resultados
    FILE *fptr7;
    FILE *fptr8;
 ```
-Se declaran las funciones que van a usarse para calcular las integrales
+Se declaran las funciones que van a usarse para calcular las ecuaciones diferenciales
 ```
 void funcE();
 void funcF();
 void funcG();
 void funcH();
 ```
-Se manda a llamar a cada función que resuelve una de las cuatro integrales y se toma el tiempo que tarda todo el proceso con el omp_get_wtime().
+Se manda a llamar a cada función que resuelve una de las cuatro ecuaciones diferenciales y se toma el tiempo que tarda todo el proceso con el omp_get_wtime().
 ```
 void main()
 {
@@ -35,7 +35,7 @@ void main()
 
 }
 ```
-Esta función se encarga del cálculo de la integral 1 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+Esta función se encarga del cálculo de la ecuación diferencial 1 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
 ```
 void funcE(){
     long N = 50000;
@@ -64,7 +64,7 @@ void funcE(){
    fclose(fptr5);
 }
 ```
-Esta función se encarga del cálculo de la integral 2 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+Esta función se encarga del cálculo de la ecuación diferencial 2 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
 ```
 void funcF(){
     long N = 50000;
@@ -93,7 +93,7 @@ void funcF(){
    fclose(fptr6);
 }
 ```
-Esta función se encarga del cálculo de la integral 3 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+Esta función se encarga del cálculo de la ecuación diferencial 3 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
 ```
 void funcG(){
     long N = 50000;
@@ -122,7 +122,7 @@ void funcG(){
    fclose(fptr7);
 }
 ```
-Esta función se encarga del cálculo de la integral 4 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+Esta función se encarga del cálculo de la ecuación diferencial 4 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
 ```
 void funcH(){
     long N = 50000;
@@ -167,7 +167,7 @@ Se crean los punteros para manipular los archivos que contendrán los resultados
    FILE *fptr7;
    FILE *fptr8;
 ```
-Se definen los threads que se van a usar, así como la declaración de las funciones para calcular las integrales
+Se definen los threads que se van a usar, así como la declaración de las funciones para calcular las ecuaciones diferenciales
 ```
 #define NUM_THREADS 4
 
@@ -176,7 +176,7 @@ void funcF();
 void funcG();
 void funcH();
 ```
-Se crea la paralelización de threads con la función pragma sections y a cada sección se le encomienda una función que resuelve una de las cuatro integrales, también se toma el tiempo que tarda todo el proceso con el omp_get_wtime().
+Se crea la paralelización de threads con la función pragma sections y a cada sección se le encomienda una función que resuelve una de las cuatro ecuaciones diferenciales, también se toma el tiempo que tarda todo el proceso con el omp_get_wtime().
 ```
 void main()
 {
@@ -202,7 +202,7 @@ void main()
 
 }
 ```
-Esta función se encarga del cálculo de la integral 1 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+Esta función se encarga del cálculo de la ecuación diferencial 1 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
 ```
 
 void funcE(){
@@ -232,7 +232,7 @@ void funcE(){
    fclose(fptr5);
 }
 ```
-Esta función se encarga del cálculo de la integral 2 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+Esta función se encarga del cálculo de la ecuación diferencial 2 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
 ```
 void funcF(){
     long N = 50000;
@@ -261,7 +261,7 @@ void funcF(){
    fclose(fptr6);
 }
 ```
-Esta función se encarga del cálculo de la integral 3 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+Esta función se encarga del cálculo de la ecuación diferencial 3 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
 ```
 void funcG(){
     long N = 50000;
@@ -290,7 +290,7 @@ void funcG(){
    fclose(fptr7);
 }
 ```
-Esta función se encarga del cálculo de la integral 4 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
+Esta función se encarga del cálculo de la ecuación diferencial 4 en un rango de 0 a Pi con condiciones iniciales en Pi/4 y utilizando 50,000 puntos.
 ```
 void funcH(){
     long N = 50000;
